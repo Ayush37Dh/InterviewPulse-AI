@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InterviewPulse AI — Resume-Aware Mock Interviews & Coaching</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="pulse-dot"></span>
+        <h1>InterviewPulse <span>AI</span></h1>
+      </div>
+      <nav class="nav-links">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#qa-bank">Q&amp;A Bank</a>
+        <a href="#feedback-layers">3-Layer Feedback</a>
+        <a href="#real-stories">Real Stories</a>
+      </nav>
+      <div class="nav-actions">
+  <button type="button" id="auth-open-btn" class="btn-secondary small">Log in / Sign up</button>
+  <a href="#studio-card" class="btn-primary small">Start Mock Interview</a>
+</div>
+    </header>
+
+    <!-- SCREEN 1: 7-SECTION LANDING + INTERVIEW STUDIO -->
+    <main id="setup-screen" class="screen active">
+      <!-- Slide 1: Hero + Resume & Role Setup Studio -->
+      <section id="studio-card" class="hero-section">
+        <div class="hero">
+          <div class="showcase-media">
+  <img
+    src="/assets/hero-banner.jpg"
+    alt="InterviewPulse AI Platform Preview"
+    class="showcase-img"
+  />
+</div>
+          <div class="badge" style="margin-bottom: 14px;">TECH4SOCIETY 2026 • YE-06</div>
+          <h2>Practice Like It’s Real. <span>Get Hired Faster.</span></h2>
+          <p>Upload your PDF resume, paste a job description, answer live via voice or text, and get targeted follow-ups plus a 3-layer scorecard.</p>
+        </div>
+
+        <div class="card setup-card">
+          <div class="form-group">
+            <label for="resume-file">Upload Your Resume (PDF) <span class="hint">(AI tailors questions to your real projects &amp; skills)</span></label>
+            <label class="upload-box" id="upload-box" for="resume-file">
+              <input type="file" id="resume-file" accept=".pdf" hidden />
+              <span id="upload-label">📄 Click or drop your PDF resume here</span>
+              <small class="muted" id="upload-sub">Text-based PDF • Extracted securely on the server</small>
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label>Select Target Job Role</label>
+            <div class="role-grid" id="role-grid">
+              <button type="button" class="role-btn selected" data-role="Frontend Developer">Frontend Developer</button>
+              <button type="button" class="role-btn" data-role="Python / AI Engineer">Python / AI Engineer</button>
+              <button type="button" class="role-btn" data-role="Java Backend Developer">Java Backend Developer</button>
+              <button type="button" class="role-btn" data-role="Data Analyst">Data Analyst</button>
+              <button type="button" class="role-btn" data-role="Full Stack Developer">Full Stack Developer</button>
+              <button type="button" class="role-btn" data-role="HR &amp; Behavioral Round">HR &amp; Behavioral Round</button>
+            </div>
+            <input type="text" id="custom-role" placeholder="Or type a custom role (e.g., Cloud Engineer, Cybersecurity Intern)..." />
+          </div>
+
+          <div class="form-group">
+            <label for="job-desc">Target Job Description <span class="hint">(Optional — paste a job ad to weight questions)</span></label>
+            <textarea id="job-desc" rows="3" placeholder="Paste key skills, tools, or responsibilities from a job posting..."></textarea>
+          </div>
+
+          <div class="split-row">
+            <div class="form-group">
+              <label for="difficulty">Experience Level</label>
+              <select id="difficulty">
+                <option value="Intern / Student">Intern / Student</option>
+                <option value="Fresher (0-1 yrs)" selected>Fresher (0–1 yrs)</option>
+                <option value="Mid-Level (2-4 yrs)">Mid-Level (2–4 yrs)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="mode">Interview Mode</label>
+              <select id="mode">
+                <option value="voice" selected>Voice + Text (Recommended)</option>
+                <option value="text">Text Only</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="start-btn" class="btn-primary full-width">Start AI Mock Interview →</button>
+        </div>
+      </section>
+
+      <!-- Slide 2: How It Works -->
+      <section id="how-it-works" class="slide-section">
+        <div class="compact-video-card">
+  <div class="compact-video-header">
+    <span class="badge">60-Sec Walkthrough</span>
+    <h4>See InterviewPulse AI in Action</h4>
+  </div>
+  <div class="video-wrapper compact-video">
+    <iframe
+      src="https://www.youtube.com/embed/olFefP5ivDM?rel=0"
+      title="InterviewPulse AI Demo Video"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+  </div>
+</div>
+        <div class="section-header">
+          <div class="eyebrow">How It Works</div>
+          <h2>From resume upload to recruiter-ready answers in minutes</h2>
+          <p>Every session adapts to your resume projects and responses instead of recycling static flashcard lists.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="step-num">01</span>
+            <h3>Upload Resume &amp; Role</h3>
+            <p>Drop your PDF resume and optional job description so the interviewer probes your actual stack, projects, and gaps.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">02</span>
+            <h3>Answer Out Loud or Type</h3>
+            <p>Speak naturally with live voice transcription and filler-word detection, or type responses with adaptive follow-ups.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">03</span>
+            <h3>Get Rewrites &amp; Scorecard</h3>
+            <p>Review scores across three pillars, compare your answer against a polished model response, and export a PDF report.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: You Have Questions, We Have Answers -->
+      <section id="qa-bank" class="slide-section">
+        <div class="section-header">
+          <div class="eyebrow">You Have Questions, We Have Answers</div>
+          <h2>High-signal interview questions paired with structured answers</h2>
+          <p>Switch tracks below to see how strong candidates structure clear, evidence-backed responses.</p>
+        </div>
+
+        <div class="qa-tabs" id="qa-tabs">
+          <button type="button" class="tab-btn active" data-track="frontend">Frontend &amp; Web</button>
+          <button type="button" class="tab-btn" data-track="ai">Python &amp; AI</button>
+          <button type="button" class="tab-btn" data-track="behavioral">Behavioral &amp; STAR</button>
+        </div>
+
+        <div class="qa-bank-grid" id="qa-bank-grid"></div>
+      </section>
+
+      <!-- Slide 4: Every Answer's AI Feedback Report, in Three Layers -->
+      <section id="feedback-layers" class="slide-section">
+        <div class="section-header">
+          <div class="eyebrow">Structured Coaching</div>
+          <h2>Every answer’s AI feedback report, in three layers</h2>
+          <p>Go beyond vague praise with targeted feedback on what you said, how you delivered it, and how to prove your impact.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <span class="step-num">1</span>
+            <h3>Answer Accuracy &amp; Relevance</h3>
+            <p>Checks whether you directly addressed the prompt, used accurate technical concepts, and aligned with the role requirements.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">2</span>
+            <h3>Speech, Grammar &amp; Filler Words</h3>
+            <p>Tracks filler words like “um,” “uh,” and “like” in real time and highlights clearer phrasing for spoken delivery.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">3</span>
+            <h3>Evidence &amp; STAR Confidence</h3>
+            <p>Rewards concrete project metrics, trade-offs, and structured STAR stories over generic claims without proof.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: Guided Preparation & Rewrites -->
+      <section id="guided-prep" class="slide-section">
+        <div class="coach-showcase">
+          <div>
+            <div class="eyebrow">Guided Preparation</div>
+            <h2>Practice with clear structure and side-by-side rewrites</h2>
+            <p class="muted">Use the STAR flow (<strong>Situation → Task → Action → Result</strong>) to turn class projects, internships, and hackathon builds into crisp interview stories.</p>
+            <ul class="checklist">
+              <li>✓ Adaptive follow-up questions based on your last response</li>
+              <li>✓ Side-by-side model answers tailored to your experience level</li>
+              <li>✓ One-click printable PDF scorecard for self-review</li>
+            </ul>
+          </div>
+
+          <div class="coach-preview-card">
+            <div class="q-tag" style="color: var(--cyan); font-size: 0.78rem; font-weight: 700;">SAMPLE COACHING PROMPT</div>
+            <div class="preview-q">
+              <strong>Question:</strong> “Tell me about a technical bug or bottleneck you ran into and how you resolved it.”
+            </div>
+            <div class="preview-tip">
+              <strong>What Interviewers Look For:</strong> State the root cause clearly, explain the exact debugging steps you took, and share the measurable outcome.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6 & 7: Real Stories, Real Results + Closing CTA -->
+      <section id="real-stories" class="slide-section">
+        <div class="section-header">
+          <div class="eyebrow">Real Stories, Real Results</div>
+          <h2>Turn interview nerves into confident, structured answers</h2>
+          <p>See how students and early-career builders use targeted mock practice to sharpen their delivery before interviews.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="stars">★★★★★</div>
+            <p class="story-quote">“Practicing out loud with follow-up questions helped me stop rambling on project explanations and talk clearly about architecture choices.”</p>
+            <div class="story-author">
+              <strong>Rohan Verma</strong>
+              <span>Frontend Intern • SaaS Startup</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="stars">★★★★★</div>
+            <p class="story-quote">“Uploading my resume before a technical screen meant the questions actually hit my Python and API projects instead of generic trivia.”</p>
+            <div class="story-author">
+              <strong>Ananya Nair</strong>
+              <span>Associate Software Engineer • FinTech</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="stars">★★★★★</div>
+            <p class="story-quote">“Seeing my filler-word count drop session by session made a huge difference in how calm and prepared I sounded during behavioral rounds.”</p>
+            <div class="story-author">
+              <strong>Kabir Mehta</strong>
+              <span>Data Analyst Trainee • Analytics Team</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="stars">★★★★★</div>
+            <p class="story-quote">“Comparing my raw answer against the structured rewrite showed me how to frame my hackathon work using clear results.”</p>
+            <div class="story-author">
+              <strong>Priya Sharma</strong>
+              <span>Full Stack Developer • Product Studio</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-cta">
+          <div>
+            <h3>Ready to run your personalized mock interview?</h3>
+            <p class="muted">Scroll back up, upload your PDF resume, and start a 5-question session.</p>
+          </div>
+          <a href="#studio-card" class="btn-primary">Go to Interview Studio ↑</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- SCREEN 2: LIVE INTERVIEW ROOM -->
+    <main id="interview-screen" class="screen">
+      <div class="status-bar">
+        <div class="status-pill">Role: <strong id="active-role-label">—</strong></div>
+        <div class="status-pill">Question <strong id="q-counter">1 / 5</strong></div>
+        <div class="status-pill">Timer: <strong id="timer">00:00</strong></div>
+        <div class="status-pill warning">Filler Words: <strong id="filler-count">0</strong></div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <div class="card interviewer-card">
+        <div class="interviewer-header">
+          <div class="ai-avatar" id="ai-avatar">AI</div>
+          <div>
+            <h3>AI Recruiter</h3>
+            <p id="ai-status" class="muted">Preparing your question...</p>
+          </div>
+          <button id="replay-btn" class="btn-secondary small" title="Read question aloud">🔊 Replay</button>
+        </div>
+        <div id="question-box" class="question-text">Loading question...</div>
+      </div>
+      <div id="question-box" class="question-text">Loading question...</div>
+  </div>
+
+  <div class="webcam-panel">
+    <div class="webcam-header">
+      <span class="badge">Body Language Mirror</span>
+      <button type="button" id="toggle-cam-btn" class="btn-secondary small">Enable Camera</button>
+    </div>
+    <video id="user-cam-preview" autoplay muted playsinline class="cam-video hidden"></video>
+    <p id="cam-hint" class="muted" style="font-size: 0.85rem; margin-top: 6px;">
+      Turn on your camera to check posture and eye contact while speaking (runs locally in your browser).
+    </p>
+  </div>
+
+  <div class="card answer-card">
+      <div class="card answer-card">
+        <div class="answer-header">
+          <label for="answer-input">Your Response</label>
+          <div class="voice-controls" id="voice-controls">
+            <button id="mic-btn" class="btn-mic">🎤 Start Speaking</button>
+            <span id="mic-status" class="muted">Mic ready</span>
+          </div>
+        </div>
+        <textarea id="answer-input" rows="5" placeholder="Click 'Start Speaking' or type your answer here..."></textarea>
+
+        <div class="action-row">
+          <button id="quit-btn" class="btn-secondary">Cancel</button>
+          <button id="submit-answer-btn" class="btn-primary">Submit Answer →</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- SCREEN 3: PERFORMANCE SCORECARD -->
+    <main id="scorecard-screen" class="screen">
+      <div class="scorecard-header">
+        <div>
+          <h2>Interview Performance Scorecard</h2>
+          <p id="scorecard-meta" class="muted">Role • Level</p>
+        </div>
+        <div class="action-row no-print">
+          <button id="download-pdf-btn" class="btn-secondary">📄 Download PDF Report</button>
+          <button id="restart-btn" class="btn-primary">New Interview</button>
+        </div>
+      </div>
+
+      <div class="score-grid">
+        <div class="card overall-card">
+          <p class="muted">Overall Score</p>
+          <div class="score-circle">
+            <span id="overall-score">--</span><small>/100</small>
+          </div>
+          <p id="verdict-badge" class="verdict">Evaluating...</p>
+        </div>
+
+        <div class="card pillars-card">
+          <h3>3-Pillar Evaluation</h3>
+          <div class="pillar">
+            <div class="pillar-label"><span>Technical &amp; Evidence Accuracy</span><strong id="tech-score">0/100</strong></div>
+            <div class="bar"><div id="tech-bar" class="bar-fill"></div></div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-label"><span>Communication &amp; Delivery</span><strong id="comm-score">0/100</strong></div>
+            <div class="bar"><div id="comm-bar" class="bar-fill"></div></div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-label"><span>Structure &amp; Confidence (STAR)</span><strong id="star-score">0/100</strong></div>
+            <div class="bar"><div id="star-bar" class="bar-fill"></div></div>
+          </div>
+          <div class="mini-stats">
+            <div>Total Filler Words: <strong id="final-fillers">0</strong></div>
+            <div>Total Time: <strong id="final-time">00:00</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 20px;">
+        <h3>Top Areas for Improvement</h3>
+        <ul id="improvements-list" class="improvements-list"></ul>
+      </div>
+
+      <div class="card">
+        <h3>Question-by-Question Review</h3>
+        <div id="qa-review-list" class="qa-review-list"></div>
+      </div>
+    </main>
+</div>
+
+  <div id="loader" class="loader hidden">
+    <div class="spinner"></div>
+    <p id="loader-text">AI is thinking...</p>
+  </div>
+<div id="auth-modal" class="loader hidden">
+  <div class="card auth-card">
+    <button type="button" id="auth-close-btn" class="btn-secondary small auth-close">✕</button>
+    <div class="eyebrow" id="auth-eyebrow">Welcome Back</div>
+    <h3 id="auth-title" style="font-size: 1.35rem; margin-bottom: 6px;">Log in to InterviewPulse</h3>
+    <p class="muted" style="margin-bottom: 16px;">Save your candidate profile and track mock interview sessions.</p>
+
+    <form id="auth-form">
+      <div class="form-group" id="auth-name-group" style="display: none;">
+        <label for="auth-name">Full Name</label>
+        <input type="text" id="auth-name" placeholder="e.g., Ayush Dhaundiyal" />
+      </div>
+      <div class="form-group">
+        <label for="auth-email">Email Address</label>
+        <input type="email" id="auth-email" placeholder="you@example.com" required />
+      </div>
+      <div class="form-group">
+        <label for="auth-pass">Password</label>
+        <input type="password" id="auth-pass" placeholder="••••••••" minlength="6" required />
+      </div>
+      <button type="submit" id="auth-submit-btn" class="btn-primary full-width">Log In →</button>
+    </form>
+
+    <button type="button" id="guest-continue-btn" class="btn-secondary full-width" style="margin-top: 10px;">
+      Continue as Guest
+    </button>
+
+    <p class="muted" style="text-align: center; margin-top: 14px; font-size: 0.9rem;">
+      <span id="auth-switch-text">Don’t have an account?</span>
+      <button type="button" id="auth-switch-btn" class="link-btn">Sign up</button>
+    </p>
+  </div>
+</div>
+<div class="stacked-bottom-group">
+  <img
+    src="/assets/bottom-showcase.png"
+    alt="InterviewPulse AI Confidence Landing Preview"
+    class="stacked-img"
+  />
+</div>
+  <script src="app.js"></script>
+</body>
+</html>
